@@ -25,6 +25,7 @@ const translations = [
  ['.invitation-message','With great joy, Mr and Mrs Moudoulia invite you to celebrate the wedding of their son Islem and share a day filled with love and happiness.','بكل فرح وسرور، يدعوكم السيد والسيدة مودوليا للاحتفال بزفاف ابنهما إسلام ومشاركتهما يوماً مليئاً بالحب والسعادة.'],
  ['.invitation-date-label','The wedding will take place on','سيكون موعد الزفاف يوم'],
  ['.invitation-date','Saturday, 26 December 2026','السبت 26 ديسمبر 2026'],
+ ['.invitation-time','At <strong><time datetime="2026-12-26T15:00:00+01:00">3:00 pm</time></strong>','على الساعة <strong><time datetime="2026-12-26T15:00:00+01:00">٣ مساءً</time></strong>'],
  ['.invitation-family','The Moudoulia family','عائلة مودوليا'],
  ['#date>.eyebrow','THE BEGINNING OF OUR FOREVER','بداية رحلتنا معاً'],
  ['#date>h2','Save the date','احفظوا هذا الموعد'],
@@ -47,9 +48,14 @@ const translations = [
  ['.venue-copy>.eyebrow','OUR WEDDING VENUE','مكان حفل زفافنا'],
  ['#venue-title','<span class="venue-type">Reception hall</span>Aya','<span class="venue-type">قاعة الأفراح</span>آية'],
  ['.venue-address','El Kharrouba, Boumerdès Province, Algeria','الخروبة، ولاية بومرداس، الجزائر'],
+ ['.venue-time','Celebration begins: <time datetime="2026-12-26T15:00:00+01:00">3:00 pm</time>','بداية الحفل: <time datetime="2026-12-26T15:00:00+01:00">الساعة ٣ مساءً</time>'],
  ['#maps-link','View location <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span>','عرض الموقع <span aria-hidden="true">↗</span><span class="sr-only"> (نافذة جديدة)</span>'],
  ['.venue-gallery>.eyebrow','DISCOVER THE VENUE','اكتشفوا المكان'],
  ['#gallery-title','Discover our reception venue','اكتشفوا مكان احتفالنا'],
+ ['.venue-videos>.eyebrow','A GLIMPSE OF THE VENUE','لمحة عن المكان'],
+ ['#videos-title','Discover the venue on video','اكتشفوا المكان بالفيديو'],
+ ['.venue-video-card:nth-child(1) figcaption','A first glimpse','نظرة أولى'],
+ ['.venue-video-card:nth-child(2) figcaption','A tour of the venue','جولة في القاعة'],
  ['.closing>.eyebrow','BY OUR SIDE, SIMPLY','معنا في أجمل لحظاتنا'],
  ['.closing h2','Your presence is<br>our greatest gift.','حضوركم هو<br>أجمل هدية لنا.'],
  ['.closing>p:not([class])','The Moudoulia family would be honoured to welcome you to celebrate the wedding of their son Islem. Thank you for sharing this special moment and making the day even more beautiful with your presence.','تتشرف عائلة مودوليا باستقبالكم للاحتفال بزفاف ابنها إسلام. شكراً لمشاركتكم هذه اللحظة المميزة وإضفاء الفرح على هذا اليوم بحضوركم.'],
@@ -74,7 +80,9 @@ const attributes=[
  ['#gallery-track','aria-label','Photos of Aya reception hall','صور قاعة أفراح آية'],
  ['#gallery-track','aria-roledescription','carousel','عرض صور'],
  ['#gallery-prev','aria-label','Previous photo','الصورة السابقة'],
- ['#gallery-next','aria-label','Next photo','الصورة التالية']
+ ['#gallery-next','aria-label','Next photo','الصورة التالية'],
+ ['.venue-video-card:nth-child(1) video','aria-label','First video of Aya reception hall','الفيديو الأول لقاعة أفراح آية'],
+ ['.venue-video-card:nth-child(2) video','aria-label','Second video of Aya reception hall','الفيديو الثاني لقاعة أفراح آية']
 ].flatMap(([selector,attribute,en,ar])=>[...document.querySelectorAll(selector)].map(element=>({element,attribute,fr:element.getAttribute(attribute),en,ar})));
 const weekdays={fr:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'],en:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],ar:['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت','الأحد']};
 function setWeddingLanguage(language){
@@ -91,7 +99,7 @@ function setWeddingLanguage(language){
   element.querySelector('img').alt=language==='ar'?`قاعة أفراح آية، صورة ${index+1}`:language==='en'?`Aya reception hall, photo ${index+1}`:`Salle des fêtes Aya, photo ${index+1}`;
  });
  document.querySelector('.welcome-card').dataset.heading={fr:'CÉLÉBRATION DE NOTRE MARIAGE',en:'THE WEDDING CELEBRATION',ar:'احتفال زفافنا'}[language];
- document.title=language==='ar'?'إسلام ومنال — حفل زفافنا':language==='en'?'Islem & Manel — Our wedding':'Islem & Manel — Notre mariage';
+ document.title='Invitation mariage Moudoulia';
  document.querySelector('meta[name="description"]').content={fr:'Monsieur et Madame Moudoulia vous invitent au mariage de leur fils Islem avec Manel, le 26 décembre 2026 à El Kharrouba.',en:'Mr and Mrs Moudoulia invite you to the wedding of their son Islem and Manel on 26 December 2026 in El Kharrouba.',ar:'يدعوكم السيد والسيدة مودوليا إلى زفاف ابنهما إسلام ومنال يوم 26 ديسمبر 2026 في الخروبة.'}[language];
  document.querySelectorAll('[data-language]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.language===language)));
  try{localStorage.setItem('wedding-language',language)}catch{}

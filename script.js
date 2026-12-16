@@ -1,7 +1,7 @@
 'use strict';
-// Compte à rebours jusqu’au début du 26 décembre en Algérie (UTC+01:00).
+// Compte à rebours jusqu’au début de la fête en Algérie (UTC+01:00).
 const WEDDING_CONFIG = Object.freeze({
-  date: '2026-12-26T00:00:00+01:00',
+  date: '2026-12-26T15:00:00+01:00',
   timeZone: 'Africa/Algiers',
   mapsUrl: 'https://maps.app.goo.gl/thMQziYBWRx9KZ8XA?g_st=ic'
 });
@@ -112,6 +112,33 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   programmeObserver.observe(programme);
 }
 showEnvelope();
+
+// Les vidéos restent silencieuses pour accompagner la musique de l'invitation.
+const invitationVideos = [...document.querySelectorAll('.invitation-video')];
+if ('IntersectionObserver' in window) {
+  const visibleVideos = new Set();
+  function playVisibleVideo(video) {
+    if (document.hidden || reducedMotion.matches || !visibleVideos.has(video)) return;
+    const playback = video.play();
+    if (playback) playback.catch(() => {}); // Les commandes restent disponibles si la lecture est refusée.
+  }
+  const videoObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+        visibleVideos.add(entry.target);
+        playVisibleVideo(entry.target);
+      } else {
+        visibleVideos.delete(entry.target);
+        entry.target.pause();
+      }
+    }
+  }, { threshold: [0, 0.35] });
+  invitationVideos.forEach(video => videoObserver.observe(video));
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) invitationVideos.forEach(video => video.pause());
+    else visibleVideos.forEach(playVisibleVideo);
+  });
+}
 
 const galleryTrack = document.getElementById('gallery-track');
 if (galleryTrack) {
